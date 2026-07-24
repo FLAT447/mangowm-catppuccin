@@ -49,7 +49,12 @@ nano qt6ct/qt6ct.conf # замени flat на свой юзернейм
 chmod 777 mango/scripts/osd.sh
 ```
 
-
+## 5. Обои
+```bash
+cd ~/mangowm-catppuccin
+mkdir -p Изображения/Wallpapers/
+cp -r Walls/* ~/Изображения/Wallpapers/
+```
 
 ## 5. Fish Shell
 ```bash
