@@ -1,0 +1,169 @@
+// -*- mode: jsonc -*-
+{
+	"height": 40,
+	"width": 1660,
+	"margin-top": 5,
+	"margin-bottom": 0,
+
+	"modules-left": ["custom/menu", "mango/workspaces", "mango/window"],
+	"modules-center": ["custom/media"],
+	"modules-right": ["tray", "group/language", "group/zvuk", "battery", "clock", "custom/power"],
+
+	"custom/menu": {
+		"format": "{icon}",
+		"format-icons": "",
+		"on-click": "pkill wofi || wofi --show drun -I --xoffset 130 --yoffset 5",
+		"escape": true,
+		"tooltip": false
+	},
+
+	"mango/workspaces": {
+		"format": "{icon}",
+		"format-icons": {
+			"1": "1",
+			"2": "2",
+			"3": "3",
+			"4": "4",
+			"5": "5",
+			"6": "6",
+			"7": "7",
+			"8": "8",
+			"9": "9",
+			"urgent": ""
+		},
+		"on-click": "activate",
+		"on-click-right": "toggle",
+		"tooltip": false
+	},
+	"mango/window": {
+		"format": "{title}",
+		"max-length": 20,
+    "rewrite": {
+      "foot": "Terminal",
+    },
+		"icon": true,
+		"icon-size": 24
+	},
+
+	"custom/media": {
+		"format": "{icon} {0}",
+		"return-type": "json",
+		"format-icons": {
+			"Playing": "",
+			"Paused": ""
+		},
+		"max-length": 30,
+		"exec": "playerctl -a metadata --format '{\"text\": \"{{artist}} - {{markup_escape(title)}}\", \"tooltip\": \"{{playerName}} : {{markup_escape(title)}}\", \"alt\": \"{{status}}\", \"class\": \"{{status}}\"}' -F",
+		"on-click": "playerctl play-pause",
+		"on-scroll-up": "playerctl next",
+		"on-scroll-down": "playerctl previous",
+		"tooltip": false
+	},
+
+	"custom/weather": {
+		"format": "{}",
+		"interval": 10,
+		"exec": "~/.config/waybar/weather.sh",
+		"tooltip": false
+	},
+
+	"custom/foot": {
+		"format": "<span color='#a6e3a1'></span>",
+		"on-click": "exec foot --title=float",
+		"tooltip": false
+	},
+
+	"custom/nemo": {
+		"format": "<span color='#89b4fa'>󰉋</span>",
+		"on-click": "exec nemo /home",
+		"tooltip": false
+	},
+
+	"tray": {
+		"icon-size": 18,
+		"spacing": 10
+	},
+
+	"group/language": {
+		"orientation": "horizontal",
+		"modules": ["mango/language#lang"]
+	},
+	"mango/language#lang": {
+		"format": "{long}",
+		"format-en": "EN",
+		"format-ru": "RU"
+	},
+
+  "group/zvuk": {
+  	"orientation": "horizontal",
+  	"modules": ["pulseaudio#output", "pulseaudio#input"]
+    },
+  "pulseaudio#output": {
+    "format": "<span color=\"#f5e0dc\">{icon}</span> {volume}%",
+    "format-muted": " ",
+    "format-icons": {
+     	"headphone": "",
+      "default": ["", "", ""]
+    },
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-click-right": "pkill pavucontrol || pavucontrol",
+    "tooltip": false
+  },
+  "pulseaudio#input": {
+    "format": "{format_source}",
+    "format-source": "<span color=\"#f5e0dc\"></span> {volume}%",
+    "format-source-muted": " ",
+    "tooltip": false,
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+    "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 5%+",
+    "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 5%-",
+    "on-click-right": "pkill pavucontrol"
+  },
+
+  "battery": {
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{icon} {capacity}%",
+    "format-full": "{icon} {capacity}%",
+    "format-charging": "<span color=\"#f9e2af\"></span> {capacity}%",
+    "format-plugged": "<span color=\"#cba6f7\"></span> {capacity}%",
+    "tooltip": false,
+    "format-icons": ["<span color=\"#f38ba8\"></span>", "<span color=\"#eba0ac\"></span>", "<span color=\"#94e2d5\"></span>", "<span color=\"#94e2d5\"></span>", "<span color=\"#94e2d5\"></span>"]
+  },
+  "clock": {
+    "format": "<span color='#fab387'></span> {:%H:%M}",
+    "tooltip-format": "<big><span color='#cdd6f4'>{:%Y %B}</span></big>\n<tt><small>{calendar}</small></tt>",
+    "format-alt": "<span color='#eba0ac'></span> <span color='#cdd6f4'>{:%Y-%m-%d}</span>",
+
+    "calendar": {
+      "mode"          : "month",
+      "mode-mon-col"  : 3,
+      "weeks-pos"     : "right",
+      "on-scroll"     : 1,
+      "format": {
+        "months":     "<span color='#cdd6f4'><b>{}</b></span>",
+        "days":       "<span color='#cdd6f4'><b>{}</b></span>",
+        "weeks":      "<span color='#f5c2e7'><b>W{}</b></span>",
+        "weekdays":   "<span color='#f5c2e7'><b>{}</b></span>",
+        "today":      "<span color='#eba0ac'><b><u>{}</u></b></span>"
+      }
+    },
+    "actions":  {
+      "on-click-right": "mode",
+      "on-click-forward": "tz_up",
+      "on-click-backward": "tz_down",
+      "on-scroll-up": "shift_up",
+      "on-scroll-down": "shift_down"
+    }
+	},
+
+	"custom/power": {
+	  "format": "{icon}",
+		"format-icons": "",
+		"on-click": "pkill wlogout || wlogout",
+		"escape": true,
+		"tooltip": false
+	},
+}

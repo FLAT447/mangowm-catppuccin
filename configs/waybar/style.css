@@ -1,0 +1,142 @@
+@import "mocha.css";
+
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrains Mono Medium", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    min-height: 0;
+}
+
+window#waybar {
+    color: @rosewater;
+    background-color: transparent;
+    border-radius: 0;
+}
+
+button {
+    box-shadow: inset 0 -3px transparent;
+    border: none;
+}
+
+button:hover {
+    border: none;
+}
+
+#workspaces {
+    background: @base;
+    border: 2px solid @rosewater;
+    border-radius: 10px;
+    margin: 0 5px;
+}
+
+#workspaces button {
+    padding: 0 6px;
+}
+
+#workspaces button.active {
+    color: @base;
+    background: @rosewater;
+    border-radius: 0;
+}
+
+#workspaces button.active:nth-child(1) {
+    border-radius: 6px 0 0 6px;
+}
+
+#workspaces button.active:nth-last-child(1) {
+    border-radius: 0 6px 6px 0;
+}
+
+#workspaces button.urgent {
+    color: @red;
+}
+
+#custom-menu {
+    color: @base;
+    background: @rosewater;
+    border: 2px solid @rosewater;
+    border-radius: 10;
+    padding: 0 18px 0 12px;
+}
+
+#window {
+    background: @base;
+    border: 2px solid @rosewater;
+    color: @rosewater;
+    border-radius: 10px;
+    padding: 0 10px;
+}
+
+#custom-media {
+    background: @base;
+    color: @rosewater;
+    border: 2px solid @rosewater;
+    border-radius: 10px;
+    padding: 0 10px;
+}
+
+#tray {
+    border-top: 2px solid @rosewater;
+    border-bottom: 2px solid @rosewater;
+    border-left: 2px solid @rosewater;
+    border-radius: 10px 0 0 10px;
+    padding: 0 10px;
+    background: @base;
+}
+
+#language {
+    border-top: 2px solid @rosewater;
+    border-bottom: 2px solid @rosewater;
+}
+#language.lang {
+    background: @rosewater;
+    color: @base;
+    border-radius: 8px;
+    padding: 0 10px;
+}
+
+#zvuk {
+    background: @base;
+    color: @rosewater;
+    border-bottom: 2px solid @rosewater;
+    border-top: 2px solid @rosewater;
+}
+
+#pulseaudio {
+    padding: 6px 14px;
+    font-weight: 700;
+    border-radius: 10px;
+}
+
+#pulseaudio.output.muted {
+  color: @rosewater;
+}
+#pulseaudio.input.source-muted {
+  color: @rosewater;
+}
+
+#battery {
+    background: @base;
+    border-bottom: 2px solid @rosewater;
+    border-top: 2px solid @rosewater;
+    padding: 0 10px;
+}
+
+#clock {
+    background: @base;
+    border-bottom: 2px solid @rosewater;
+    border-top: 2px solid @rosewater;
+    border-right: 2px solid @rosewater;
+    border-radius: 0 10px 10px 0;
+    padding: 0 10px;
+}
+
+#custom-power {
+    background: @rosewater;
+    border: 2px solid @rosewater;
+    color: @base;
+    padding: 0 16px 0 12px;
+    border-radius: 10px;
+    margin: 0 4px;
+}

@@ -1,0 +1,35 @@
+* {
+	font-family: "JetBrains Mono Medium";
+}
+
+#window-box {
+	background-color: #1e1e2e;
+	border-radius: 10px;
+	padding: 100px 200px;
+	border: 2px solid #f5e0dc;
+	box-shadow: rgba(0, 0, 0, 0.5) 0px 4px 12px;
+}
+
+#playerctl-box {
+	background-color: #1e1e2e;
+	margin-top: 300px;
+}
+
+#window-box button {
+	background: #f5e0dc;
+	color: #11111b;
+	border-radius: 10px;
+}
+
+#powerbar-box {
+	margin-bottom: 386px;
+}
+
+#powerbar-box button {
+	background: #f5e0dc;
+	color: #11111b;
+	border-radius: 0;
+	padding: 4px 8px;
+	border-radius: 10px;
+}
+

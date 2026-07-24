@@ -1,0 +1,227 @@
+@import "mocha.css";
+
+* {
+    font-family: "JetBrains Mono Medium", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    outline: none;
+}
+
+/* ===== Окно центра уведомлений ===== */
+.notification-row {
+    background: transparent;
+    margin: 6px 12px;
+}
+
+.notification-background {
+    background: @base;
+    border: 2px solid @rosewater;
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+.notification {
+    background: transparent;
+    border-radius: 10px;
+    padding: 6px;
+}
+
+.notification-content {
+    background: transparent;
+    padding: 6px;
+}
+
+.close-button {
+    background: @rosewater;
+    color: @base;
+    border-radius: 8px;
+    padding: 0;
+    margin: 6px;
+    min-width: 22px;
+    min-height: 22px;
+}
+
+.close-button:hover {
+    background: @pink;
+}
+
+.notification-default-action,
+.notification-action {
+    background: @surface0;
+    color: @rosewater;
+    border: 2px solid @rosewater;
+    border-radius: 8px;
+    margin: 4px;
+    padding: 4px 8px;
+}
+
+.notification-default-action:hover,
+.notification-action:hover {
+    background: @rosewater;
+    color: @base;
+}
+
+.notification-icon {
+    margin-right: 8px;
+}
+
+.summary {
+    color: @rosewater;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.time {
+    color: @subtext0;
+    font-size: 12px;
+}
+
+.body {
+    color: @text;
+    font-size: 13px;
+}
+
+/* ===== Панель управления ===== */
+.control-center {
+    background: @base;
+    border: 2px solid @rosewater;
+    border-radius: 10px;
+    padding: 8px;
+}
+
+.control-center-list {
+    background: transparent;
+}
+
+.control-center-list-placeholder {
+    color: @subtext0;
+}
+
+.widget-title {
+    color: @rosewater;
+    font-weight: 700;
+    padding: 8px;
+}
+
+.widget-title button {
+    background: @rosewater;
+    color: @base;
+    border-radius: 8px;
+    padding: 4px 12px;
+}
+
+.widget-title button:hover {
+    background: @pink;
+}
+
+.widget-dnd {
+    background: @surface0;
+    border: 2px solid @rosewater;
+    border-radius: 10px;
+    padding: 6px 10px;
+    margin: 6px 0;
+}
+
+.widget-dnd > switch {
+    background: @surface2;
+    border-radius: 10px;
+}
+
+.widget-dnd > switch:checked {
+    background: @rosewater;
+}
+
+.widget-dnd > switch slider {
+    background: @base;
+    border-radius: 8px;
+}
+
+.widget-label {
+    color: @rosewater;
+}
+
+.widget-label > .title {
+    color: @rosewater;
+    font-weight: 700;
+}
+
+.widget-label > .subtitle {
+    color: @subtext0;
+}
+
+.widget-mpris {
+    background: @surface0;
+    border: 2px solid @rosewater;
+    border-radius: 10px;
+    padding: 8px;
+    margin: 6px 0;
+}
+
+.widget-mpris-player {
+    padding: 4px;
+}
+
+.widget-mpris-title {
+    color: @rosewater;
+    font-weight: 700;
+}
+
+.widget-mpris-subtitle {
+    color: @subtext0;
+}
+
+.widget-buttons-grid {
+    background: @surface0;
+    border: 2px solid @rosewater;
+    border-radius: 10px;
+    padding: 6px;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button {
+    background: @base;
+    color: @rosewater;
+    border: 2px solid @rosewater;
+    border-radius: 8px;
+    margin: 4px;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button:hover {
+    background: @rosewater;
+    color: @base;
+}
+
+.widget-volume,
+.widget-backlight {
+    background: @surface0;
+    border: 2px solid @rosewater;
+    border-radius: 10px;
+    padding: 8px;
+    margin: 6px 0;
+}
+
+.widget-volume > box > .widget-volume-icon,
+.widget-backlight > .widget-backlight-icon {
+    color: @rosewater;
+    margin-right: 8px;
+}
+
+.widget-volume scale trough,
+.widget-backlight scale trough {
+    background: @surface2;
+    border-radius: 10px;
+    min-height: 8px;
+}
+
+.widget-volume scale trough highlight,
+.widget-backlight scale trough highlight {
+    background: @rosewater;
+    border-radius: 10px;
+}
+
+.widget-volume scale slider,
+.widget-backlight scale slider {
+    background: @base;
+    border: 2px solid @rosewater;
+    border-radius: 50%;
+    min-width: 14px;
+    min-height: 14px;
+}
