@@ -11,7 +11,7 @@ sudo cachyos-repo/install.sh
 ## 2. Установка пакетов
 
 ```bash
-sudo pacman -S wofi mangowm paru fastfetch fish starship zoxide eza gtklock foot grim slurp hyprpicker swayidle helium-browser-bin telegram-desktop qt6ct udiskie awww cliphist ninja meson wl-clip-persist polkit-gnome nemo amberol fzf pavucontrol nwg-look mpv viewnior wget 
+sudo pacman -S wofi mangowm paru fastfetch fish starship zoxide eza gtklock foot grim slurp hyprpicker swayidle helium-browser-bin telegram-desktop qt6ct udiskie awww cliphist ninja meson wl-clip-persist polkit-gnome nemo amberol fzf pavucontrol nwg-look mpv viewnior wget nano
 paru -S urusai qtengine swaync-git tg-ws-proxy-bin
 ```
 ### Waybar
@@ -42,7 +42,14 @@ gsettings set org.gnome.desktop.interface gtk-theme "'Catppuccin-Rosewater-Dark'
 git clone https://github.com/FLAT447/mangowm-catppuccin.git
 cd mangowm-catppuccin
 cp -r configs/* ~/.config/
+cd ~/.config
+nano wlogout/style.css # замени flat на свой юзернейм
+nano gtklock/style.css # замени flat на свой юзернейм
+nano qt6ct/qt6ct.conf # замени flat на свой юзернейм
+chmod 777 mango/scripts/osd.sh
 ```
+
+
 
 ## 5. Fish Shell
 ```bash
