@@ -5,7 +5,7 @@
 ```bash
 wget https://mirror.cachyos.org/cachyos-repo.tar.xz
 tar xvf cachyos-repo.tar.xz
-sudo cachyos-repo/install.sh
+sudo cachyos-repo/cachyos-repo.sh
 ```
 
 ## 2. Установка пакетов
